@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sword, two players</title><style>
+/* 1280×720. The approved sample is available with ?preview.
+   The rules line: Galmuri9 has a grid of 10, so 13.333 px is two screen pixels each at 1080p; it stays above the foe's name and the Bag title. */
+@font-face{font-family:G11;src:url(fonts/Galmuri11.ttf)}@font-face{font-family:G11;font-weight:700;src:url(fonts/Galmuri11-Bold.ttf)}@font-face{font-family:G9;src:url(fonts/Galmuri9.ttf)}
+:root{--bg:#1e232c;--panel:#262c37;--text:#f2f5f8;--dim:#9aa6b4}*{box-sizing:border-box}
+body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);color:var(--text);font:18px/1.4 G11;-webkit-font-smoothing:none;position:relative}
+.lane{position:absolute;top:0;width:637px;height:672px}.lane.l{left:0;--me:#d97757;--plate:#d97757}.lane.r{right:0;--me:#7a9dff;--plate:linear-gradient(90deg,#3941ff,#7a9dff)}
+.game{width:637px;height:358px;display:block;object-fit:cover}
+.name{position:absolute;top:358px;left:0;right:0;height:42px;background:var(--panel);color:#fff;font:700 22px/42px G11;display:flex;white-space:nowrap}
+.name>span{padding:0 12px}.name .who,.name .u{background:var(--plate)}.r .name .u{background:#7a9dff}.r .name .who{background:linear-gradient(90deg,#3941ff,#6f8fff)}
+.name .who{flex:none;width:268px;display:flex;justify-content:space-between;align-items:baseline}.name .e{font-weight:400;font-size:15px;margin-left:8px;position:relative}.name .e:has(small){top:5px}.name .e small{position:absolute;right:0;top:-5px;font:700 12px/12px G11;color:#fff;text-shadow:1px 1px #0008}.name .e small.new{color:#ffe14d}.name .u{flex:none;width:104px;text-align:right}
+.name .badges{flex:1;display:flex;justify-content:space-around;align-items:center;padding:0 6px 0 26px;min-width:0;position:relative}.name .ear{display:none;position:absolute;left:4px;top:11px}.lane.heard .ear{display:block}.badges img{height:34px;width:30px;object-fit:contain}.badges img.no{filter:grayscale(1) brightness(.42);opacity:.75}
+.mid{position:absolute;top:406px;left:0;right:0;height:172px;display:flex;gap:6px}
+.think{flex:1;background:var(--panel);padding:10px 14px;font:18px/1.5 G9;overflow:hidden}
+.tools{width:212px;background:var(--panel);padding:4px 0;overflow:hidden}.t{padding:5px 11px;color:var(--dim)}.t b{display:block;font:15px/1.3 G11;color:#c9d2dc}.t p{margin:0;font:13px/1.35 G9}.t.now{background:#323a48;border-left:3px solid var(--me);padding-left:8px}.t.now b{color:#fff;font-weight:700}
+.party{position:absolute;top:584px;left:0;right:0;height:88px;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.m{background:var(--panel);position:relative;overflow:hidden}.m img{position:absolute;left:14px;top:9px;width:72px;height:72px;image-rendering:pixelated}
+.m b{position:absolute;left:6px;top:4px;font:700 13px/1.2 G11;text-shadow:1px 1px #000;z-index:1}.m s{position:absolute;right:5px;top:5px;font:12px/1.2 G11;text-decoration:none;color:var(--dim);text-shadow:1px 1px #000;z-index:1}
+.m u{z-index:1;position:absolute;left:6px;right:6px;bottom:5px;height:6px;background:#3a4250}.m u i{display:block;height:100%;background:#59d38c}.m u i.y{background:#f0c14b}
+.m.out{background:#323a48;box-shadow:inset 0 3px var(--me)}.m.none{opacity:.6}.m.none::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:3px solid #3a4250}
+#bar{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;gap:6px}
+.set{flex:1;background:var(--panel);display:flex;align-items:center;padding:0 10px;font:700 19px/42px G11;color:var(--dim);overflow-x:clip;white-space:nowrap}.set b,.set i{position:relative;z-index:1;font-style:normal;text-shadow:1px 1px #000}.set b{color:#ff8a8a;margin-right:7px}.set b.x{color:#7fd8ff;margin-left:18px}
+.set img{--s:96px;width:var(--s);height:var(--s);margin:4px calc(var(--s)*-.25) 0 calc(var(--s)*-.22);image-rendering:pixelated}.set i+img{margin-left:calc(var(--s)*-.14)}.set img.d{filter:grayscale(1) brightness(.85)}
+#clock{flex:none;width:190px;background:#fff;color:#1e232c;font:700 29px/42px G11;text-align:center}
+.r .name,.r .mid{ }#rules,#raceRules{position:absolute;left:8px;top:0;font:13.3333px/13.3333px G9;color:#ff6b6b;text-shadow:-.667px -.667px #000,-.667px 0px #000,-.667px .667px #000,0px -.667px #000,0px .667px #000,.667px -.667px #000,.667px 0px #000,.667px .667px #000}
+#raceRules{left:651px}
+body{transform-origin:top left}.waiting{position:relative;overflow:hidden}.waiting img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.36)}.waiting span{position:relative;color:white}body.live{background:transparent}body.live:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 358px,var(--bg) 358px),linear-gradient(90deg,transparent 637px,var(--bg) 637px 643px,transparent 643px);transform-origin:top left}
+.break{background:var(--panel);display:grid;place-items:center;font:700 28px G11;color:var(--me)}
+.think{min-width:0;overflow-wrap:anywhere}.tools{flex:none}body.live .t b,body.live .t p{white-space:nowrap;clip-path:inset(-3px 0)}
+.set{min-width:0}.set img{flex:none}.name .u{overflow:hidden}
+.board{background:rgba(24,28,36,.94);padding:34px 17px 12px;overflow:hidden}
+.board h1{margin:0 0 4px;font:700 25px/1.2 G11;color:#7fd8ff}
+.board .about{font:14px/1.4 G9;color:var(--dim);margin:3px 0 12px}
+.board .all{display:flex;flex-wrap:wrap;gap:5px}
+.board .one{width:96px;height:112px;background:var(--panel);text-align:center;font:700 13px/16px G11;padding-top:3px}
+.board .sprite{width:78px;height:78px;image-rendering:pixelated;display:block;margin:0 auto -4px}
+.board .label{display:block;white-space:nowrap}
+.board .level{font:12px/15px G9;display:block;color:#bcc5d0}
+.board .down{opacity:.5}.board .down img{filter:grayscale(1)}
+.board.dense .one{width:71px;height:80px;font:700 12px/14px G11}
+.board.dense .sprite{width:52px;height:52px}
+.board.final{background:#181c24;padding:34px 15px 10px;text-align:center}
+.final h1{font:700 35px/46px G11;letter-spacing:2px;color:var(--me);margin:0}
+.final .time{font:700 54px/68px G11}
+.final .summary{display:flex;justify-content:center;gap:24px;align-items:center;height:44px;font:18px G9}
+.final .badges{display:flex;gap:6px}
+.final .all{justify-content:center;margin-top:16px}
+.final .one{border-top:3px solid var(--me);height:116px}
+.final .gap{height:20px;font:700 18px/20px G11;color:var(--me)}
+</style></head><body><div id="lanes"></div><div id="rules">Nuzlocke · No reloads · No guides · No human input</div><div id="raceRules"></div><div id="bar"></div><script>
+const sample=[{c:"l",pic:"duo/a1.jpg",name:"Opus 5.6",e:"high",usd:"$19.41",b:3,think:"Wooloo is down to a sliver. Ember again is safe: even a critical Tackle leaves Cinder above half.",
+ tools:[["Ember","Cinder → Wooloo",1],["Ember","Wooloo 100% → 38%"],["Switch","Rivet → Cinder"],["Route 2","Caught Chewtle · Lv8"]],
+ p:[[814,"Cinder",18,82],[819,"Acorn",15,100],[821,"Rivet",16,64],[833,"Snapper",17,91],[827,"Bandit",15,100]],rip:[163],box:[824]},
+{c:"r",pic:"duo/b2.jpg",name:"GPT-6.3 Astra",e:"medium",usd:"$17.80",b:4,think:"The path splits at the sign. I will take the lower road first, since the grass there is a place I have not used yet.",
+ tools:[["Walk south-east","Postwick",1],["Talk","Farmer by the fence"],["Potion","Moss 21 → 41"],["Nickname","Yamper → Socket"]],
+ p:[[810,"Moss",19,58],[835,"Socket",17,100],[831,"Button",14,100],[850,"Wick",16,44]],rip:[819,821],box:[827,824,163]}];
+const preview=new URLSearchParams(location.search).has("preview");
+const icon=n=>/^\d+(-[a-z0-9]+)?$/i.test(n)?n:null;
+function escapeText(v){const node=document.createElement('span');node.textContent=v??'';return node.innerHTML}
+const charge=m=>m%60===0?m/60+" h":m+" min";
+const duration=t=>[Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const badge=["Grass","Water","Fire","Fighting","Fairy","Rock","Dark","Dragon"];
+// Only for display. Preserve identifiers, unmatched punctuation and literal HTML.
+function prose(value){
+ const text=String(value??"").replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/gs,"$1")
+   .replace(/(`+)([^`]+?)\1/g,"$2")
+   .replace(/(^|[^\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])/g,"$1$2");
+ return escapeText(text);
+}
+function result(s){
+ const f=s.final, title=f.winner?'WINNER':f.result==='Champion'?'CHAMPION':f.result==='out'?'OUT':'TIME';
+ const marks=badge.map((b,i)=>`<img class="${(s.badges||[]).includes(b)?"":"no"}" src="img/badge/${i+1}.png">`).join('');
+ const team=(s.party||[]).slice(0,6).map(m=>card(m,m.dex,m.level,false)).join('');
+ return `<div class="game board final"><h1>${title}</h1><div class="time">${duration(s.seconds||0)}</div><div class="gap">${f.tie?'TIE':Number.isInteger(f.gap)?'+'+duration(f.gap).replace(/^0/,''):''}</div><div class="summary"><div class="badges">${marks}</div><span>Lost ${Number(f.lost)}</span></div><div class="all">${team}</div></div>`;
+}
+function card(m,id,level,down){
+ const dex=icon(id);
+ const sprite=dex?`<img class="sprite" src="img/mon/${dex}.png">`:'<span class="sprite"></span>';
+ return `<div class="one${down?" down":""}">${sprite}<span class="label">${escapeText(m.name)}</span><span class="level">${level?"Lv"+escapeText(level):""}</span></div>`;
+}
+function board(s){
+ if(s.final)return result(s);
+ if(!s.strategy || s.rest!==false || s.waiting)return "";
+ const source=s.strategy.roster||s;
+ const party=source.party||[], box=source.boxed||[], fallen=source.fallen||[];
+ const known=new Map([...box,...party].map(m=>[m.name,m]));
+ const team=s.strategy.team||party;
+ const down=new Set(fallen.map(m=>m.name)), seen=new Set(), cards=[];
+ for(const group of (s.strategy.roster?[team,box,fallen]:[team,box,party,fallen])){
+  for(const m of group){
+   if(!s.strategy.roster && (seen.has(m.name) || (group!==fallen && down.has(m.name))))continue;
+   seen.add(m.name);
+   const old=s.strategy.roster?null:known.get(m.name), dex=icon(m.dex??old?.dex), level=m.level??old?.level;
+   cards.push(card(m,dex,level,group===fallen));
+  }
+ }
+ const title=s.strategy.badge?escapeText(s.strategy.badge)+" Badge · ":"";
+ return `<div class="game board${cards.length>12?" dense":""}"><h1>Strategy time${Number.isInteger(s.strategy.number)?" #"+s.strategy.number:""}</h1><div class="about">${title}${(s.badges||[]).length<8?"Planning for the next Gym":"Planning the road to Champion"}</div><div class="all">${cards.join("")}</div></div>`;
+}
+// The time really taken, and above it what the lost Pokémon add. Both together are the record.
+function clock(s){
+ const added=Number.isInteger(s.lost)&&Number.isInteger(s.penalty)?s.lost*s.penalty:0;
+ return duration(Math.max(0,(s.seconds||0)-added*60))+(added?`<small${s.added?' class="new"':''}>+${charge(added)}</small>`:"");
+}
+function model(k,s){
+ const tools=[...(s.now?[{...s.now,current:true}]:[]),...(s.recent||[])];
+ return {board:board(s),c:k==="a"?"l":"r",name:escapeText(s.model||(k==="a"?"Opus 5.6":"GPT-6.3 Astra")),e:clock(s),
+ usd:"$"+Number(s.usd||0).toFixed(2),waiting:!s.final&&s.waiting,picture:/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(s.picture)?s.picture:"",got:s.badges||[],think:prose(s.thought),rest:!s.final&&s.rest!==false,
+ tools:tools.map(t=>[prose(t.t),prose(t.d),t.current]),
+ p:(s.party||[]).map(m=>{const [hp,max]=String(m.hp).split("/").map(Number);
+ return [icon(m.dex),escapeText(m.name),escapeText(m.level),max?Math.max(0,Math.min(100,hp*100/max)):0,m.out===true]}),
+ rip:(s.fallen||[]).map(m=>icon(m.dex)),box:(s.boxed||[]).map(m=>icon(m.dex))};
+}
+function fit(){
+ for(const n of document.querySelectorAll('.think,.name .u,.m b,.name .who,.board .label')){
+  n.style.fontSize='';
+  let size=parseFloat(getComputedStyle(n).fontSize);
+  while(size>2 && ((n.matches(".think") && n.scrollHeight>n.clientHeight) || n.scrollWidth>n.clientWidth || (n.matches('.who') && n.lastElementChild.offsetLeft+n.lastElementChild.offsetWidth>n.offsetWidth-11) || (n.matches('.m b') && n.offsetWidth>70))){
+   size-=.5;n.style.fontSize=size+"px";
+  }
+ }
+ for(const n of document.querySelectorAll('.set')){
+  // Too many for the row: they get smaller, then stand closer together, and all stay in sight.
+  const imgs=n.querySelectorAll('img'), last=n.lastElementChild;
+  for(const s of imgs.length?[96,84,72,64]:[]){
+   for(const img of imgs){img.style.setProperty('--s',s+'px');img.style.marginRight=''}
+   const over=last.offsetLeft+last.offsetWidth-(last.matches('img')?s*.25:0)-n.offsetLeft-n.clientWidth;
+   if(over<=0)break;
+   if(s===64)for(const img of imgs)img.style.marginRight=-16-over/Math.max(1,imgs.length-1)+'px';
+  }
+ }
+}
+// The side that is heard. Its room beside the name plate is kept in both lanes, so that nothing moves.
+const ear='<svg class="ear" width="18" height="20" viewBox="0 0 9 10" shape-rendering="crispEdges" fill="#fff"><path d="M0 3h2v4H0zM2 2h1v6H2zM3 1h1v8H3zM4 0h1v10H4zM6 3h1v4H6zM8 1h1v8H8z"/></svg>';
+function draw(L,clock){
+const mon=m=>m?`<div class="m${m[4]?" out":""}"><b>${m[1]}</b><s>${m[2]}</s>${m[0]?`<img src="img/mon/${m[0]}.png">`:""}<u><i class="${m[3]<50?"y":""}" style="width:${m[3]}%"></i></u></div>`:'<div class="m none"></div>';
+lanes.innerHTML=L.map(x=>`<div class="lane ${x.c}">${preview?`<img class="game" src="${x.pic}">`:x.waiting?`<div class="game break waiting">${x.picture?`<img src="${x.picture}">`:""}<span>waiting its turn</span></div>`:x.rest?'<div class="game break">Back in a moment</div>':x.board||'<div class="game"></div>'}<div class="name"><span class="who">${x.name}<span class="e">${x.e}</span></span><span class="badges">${ear}${[...Array(8)].map((_,i)=>`<img class="${(preview?i<x.b:x.got.includes(badge[i]))?"":"no"}" src="img/badge/${i+1}.png">`).join("")}</span><span class="u">${x.usd}</span></div><div class="mid"><div class="think">${x.think}</div><div class="tools">${x.tools.slice(0,3).map(t=>`<div class="t ${t[2]?"now":""}"><b>${t[0]}</b><p>${t[1]}</p></div>`).join("")}</div></div><div class="party">${[...Array(6)].map((_,i)=>mon(x.p[i])).join("")}</div></div>`).join("");
+const set=x=>`<div class="set"><b>RIP</b><i>${x.rip.length}</i>${x.rip.filter(Boolean).map(n=>`<img class="d" src="img/mon/${n}.png">`).join("")}<b class="x">Box</b><i>${x.box.length}</i>${x.box.filter(Boolean).map(n=>`<img src="img/mon/${n}.png">`).join("")}</div>`;
+bar.innerHTML=set(L[0])+'<div id="clock">'+clock+'</div>'+set(L[1]);
+if(!preview){fit();document.fonts.ready.then(fit)}
+}
+function resize(){document.body.style.zoom=Math.min(innerWidth/1280,innerHeight/720)}
+resize();window.onresize=resize;
+let last="";
+function render(d){
+ const minutes=d.lanes?.a?.penalty??d.lanes?.b?.penalty;
+ document.getElementById('raceRules').textContent=Number.isInteger(minutes)?"Race to Champion · each loss +"+charge(minutes):"";
+ const stale=!d.at || Math.abs(Date.now()/1000-d.at)>10;
+ const list=['a','b'].map(k=>model(k,{...d.lanes?.[k],...(stale?{rest:true,waiting:false}:{})}));
+ const t=Math.floor(d.clock||0), clock=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':');
+ const key=JSON.stringify(list);
+ if(key!==last){draw(list,clock);last=key}else document.getElementById('clock').textContent=clock;
+ const heard=(Math.abs(Date.now()/1000-on[2])<5?on[1]:d.heard)==='b'?'r':'l';
+ for(const n of document.querySelectorAll('.lane'))n.classList.toggle('heard',!n.querySelector('.final')&&n.classList.contains(heard));
+}
+let state={},on=[];
+// The side that really sounds, as the games say it (audio/cable.c): the mark moves when the new side starts to come in.
+async function sounding(){
+ try{const r=await fetch('data/on.txt?'+Date.now(),{cache:'no-store'});const m=r.ok&&(await r.text()).match(/^([ab]) (\d+)$/);if(m)on=m}catch{}
+}
+async function poll(){
+ try{const r=await fetch('data/duo.json?'+Date.now(),{cache:'no-store'});if(r.ok)state=await r.json()}catch{}
+ await sounding();render(state);setTimeout(poll,400);
+}
+if(preview)draw(sample,"03:12:45");
+else{document.fonts.onloadingdone=fit;document.body.classList.add("live");render({});document.fonts.ready.then(fit);poll();setInterval(()=>render(state),1000)}
+</script></body></html>

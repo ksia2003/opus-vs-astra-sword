@@ -1,0 +1,18 @@
+[Unit]
+Description=Resume the armed Sword lanes and their existing broadcast
+# Either: an armed run, or recordings that still have to reach the Drive.
+ConditionPathExists=|/home/player/sword/gen8/runs/duo/resume.json
+ConditionPathExists=|/home/player/sword/gen8/runs/rec-move.json
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/player/sword/gen8
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -u duo.py resume
+Restart=on-failure
+RestartSec=15
+UMask=0077
+
+[Install]
+WantedBy=default.target

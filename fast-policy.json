@@ -1,0 +1,290 @@
+{
+  "speed": 4,
+  "results": {
+    "direction-1": {
+      "n": 102,
+      "median": 3.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "direction-4": {
+      "n": 102,
+      "median": 4.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "dialog-1": {
+      "n": 100,
+      "median": 0.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "dialog-4": {
+      "n": 100,
+      "median": 0.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "fight-4": {
+      "n": 100,
+      "median": 2.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 65,
+      "reason": "unknown",
+      "pass": false
+    },
+    "moves-4": {
+      "n": 100,
+      "median": 2.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 68,
+      "reason": "unknown",
+      "pass": false
+    },
+    "commit-4": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "target-4": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "message-4": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "x-4": {
+      "n": 100,
+      "median": 2.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 76,
+      "reason": "unknown",
+      "pass": false
+    },
+    "bag-4": {
+      "n": 100,
+      "median": 3.0,
+      "missed": 2,
+      "doubled": 3,
+      "early": 2,
+      "undelivered": 0,
+      "unknown": 61,
+      "reason": "missed, doubled, early, unknown",
+      "pass": false
+    },
+    "party-4": {
+      "n": 100,
+      "median": 3.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 3,
+      "undelivered": 0,
+      "unknown": 21,
+      "reason": "early, unknown",
+      "pass": false
+    },
+    "switch-4": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "fight-1": {
+      "n": 100,
+      "median": 0.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "moves-1": {
+      "n": 100,
+      "median": 0.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "commit-1": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "target-1": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "message-1": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "x-1": {
+      "n": 100,
+      "median": 0.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "bag-1": {
+      "n": 100,
+      "median": 1.0,
+      "missed": 0,
+      "doubled": 1,
+      "early": 4,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "doubled, early",
+      "pass": false
+    },
+    "party-1": {
+      "n": 100,
+      "median": 0.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "switch-1": {
+      "n": 0,
+      "median": null,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "fewer than 100, median outside target",
+      "pass": false
+    },
+    "stick-1": {
+      "n": 100,
+      "median": 5.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    },
+    "stick-4": {
+      "n": 100,
+      "median": 5.0,
+      "missed": 0,
+      "doubled": 0,
+      "early": 0,
+      "undelivered": 0,
+      "unknown": 0,
+      "reason": "",
+      "pass": true
+    }
+  },
+  "enabled": [
+    "dialog",
+    "direction",
+    "stick"
+  ],
+  "by_speed": {
+    "1": [
+      "dialog",
+      "direction",
+      "fight",
+      "moves",
+      "party",
+      "stick",
+      "x"
+    ],
+    "4": [
+      "dialog",
+      "direction",
+      "stick"
+    ]
+  }
+}
