@@ -1,6 +1,6 @@
 __pycache__/
 runs/
 build/
-terrain.zip
-overlay/img/
-overlay/data/
+code/terrain.zip
+code/overlay/img/
+code/overlay/data/

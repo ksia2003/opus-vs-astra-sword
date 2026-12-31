@@ -28,7 +28,7 @@ Both became Champion. Astra won by 11 h 35 min.
 - No walkthroughs, no searching, no loading a save to undo a loss.
 - Both know they are racing. After every Badge and every loss they hear how the other is doing.
 
-What the players were told, word for word: [manual.md](manual.md), [nuzlocke.md](nuzlocke.md), [RACE.md](RACE.md). It is the same for both.
+What the players were told, word for word: [manual.md](code/manual.md), [nuzlocke.md](code/nuzlocke.md), [RACE.md](code/RACE.md). It is the same for both.
 
 ## How they play
 
@@ -41,7 +41,9 @@ What the players were told, word for word: [manual.md](manual.md), [nuzlocke.md]
 - The game closed on its own three times, once for Opus and twice for Astra. They went on from the last save, and their records went back with it. Opus lost Marina while replaying such a stretch.
 - The software once refused Opus a ball it was allowed to throw. The place was opened again for it, and the time it had waited was taken off.
 
-## Files
+## The code
+
+Everything is in [code/](code/).
 
 - `player.py`: the conversation with a player. `astra/`: the same for GPT-6.3 Astra
 - `bridge.py`, `turn.py`, `host.py`: run the player's code next to the game
